@@ -1,33 +1,50 @@
 name: MinxAuth
-version: '1.0.0'
-main: com.minxforge.minxauth.MinxAuthPlugin
+version: '${project.version}'
+main: dev.minx.auth.MinxAuthPlugin
 api-version: '1.21'
+load: POSTWORLD
 author: MinxForge
-description: Isolated limbo authentication plugin with PBKDF2 security and smooth join transitions.
+description: Clean, isolated void limbo authentication plugin inspired by PlumSMP.
 
 commands:
-  register:
-    description: Register your account with a secure password.
-    usage: /register <password> <confirmPassword>
-    aliases: [ reg ]
   login:
-    description: Log in to your registered account.
+    description: Sign in to your account.
     usage: /login <password>
-    aliases: [ l ]
+    aliases: [l]
+    permission: minxauth.login
+  register:
+    description: Register a new account.
+    usage: /register <password> <confirm>
+    aliases: [reg]
+    permission: minxauth.register
   changepassword:
-    description: Change your current account password.
+    description: Change your account password.
     usage: /changepassword <oldPassword> <newPassword>
-    aliases: [ cp ]
+    aliases: [cp]
+    permission: minxauth.changepassword
   logout:
-    description: Log out and return to the authentication limbo.
+    description: Log out of your account and return to the login screen.
     usage: /logout
+    permission: minxauth.logout
   minxauth:
-    description: Administrative commands for MinxAuth.
-    usage: /minxauth <reload|info|unregister <player>>
-    aliases: [ ma, auth ]
+    description: MinxAuth administration command.
+    usage: /minxauth <reload|info|unregister> [player]
+    aliases: [mauth, auth]
     permission: minxauth.admin
 
 permissions:
+  minxauth.login:
+    description: Allows using /login
+    default: true
+  minxauth.register:
+    description: Allows using /register
+    default: true
+  minxauth.changepassword:
+    description: Allows using /changepassword
+    default: true
+  minxauth.logout:
+    description: Allows using /logout
+    default: true
   minxauth.admin:
-    description: Allows access to MinxAuth administration commands.
+    description: Allows using /minxauth admin commands
     default: op
