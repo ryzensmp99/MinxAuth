@@ -1,63 +1,61 @@
-# ==========================================
-#        MinxAuth Configuration File
-# ==========================================
-# All messages support legacy '&' color codes,
-# hex codes ('&#RRGGBB'), and MiniMessage tags.
+# MinxAuth Configuration (Paper 1.21+)
 
-# Storage backend: 'yaml' (uses users.yml) or 'sqlite' (uses users.db).
-# If SQLite driver is unavailable, MinxAuth automatically falls back to YAML.
-storage:
-  type: yaml
-  sqlite-file: users.db
-  yaml-file: users.yml
-
-# Security and password validation settings.
-security:
-  # Minimum allowed password length.
+settings:
+  # Maximum time in seconds a player has to authenticate before being kicked.
+  login-timeout-seconds: 90
+  # Maximum failed password attempts before being kicked.
+  max-attempts: 5
+  # Password length constraints.
   min-password-length: 6
-  # Maximum allowed password length.
-  max-password-length: 32
-  # Maximum failed /login attempts before the player is kicked.
-  max-failed-attempts: 5
-  # PBKDF2 iteration count for password hashing (higher = slower brute force).
-  pbkdf2-iterations: 120000
-  # Prevent duplicate online usernames (case-insensitive check).
-  block-duplicate-names: true
+  max-password-length: 64
+  # Enforce blank scoreboard and suppress external chat packets while unauthenticated.
+  packet-chat-isolation: true
 
-# Isolated limbo void world settings.
 limbo:
-  # Name of the lightweight void world created automatically.
-  world-name: minxauth_limbo
-  # Fallback world used when a new player authenticates or saved world is missing.
-  # Leave empty to automatically pick the server's primary world.
-  fallback-world: ""
-  # Fixed world time in limbo (18000 = midnight void sky, 6000 = noon).
-  time: 18000
-  # Maximum seconds a player has to authenticate before being kicked.
-  auth-timeout-seconds: 60
-  # Whether to broadcast the real server join message after authentication.
-  broadcast-join-message: true
+  world-name: "minxauth_limbo"
+  # World time inside the void limbo (6000 = noon, 18000 = midnight).
+  time: 6000
 
-# Optional IP-based session resume settings.
-session:
-  # Allow returning players with the same IP to skip login within the timeout window.
-  resume-enabled: true
-  # Seconds after logout during which the same IP can auto-resume (default: 300 = 5 minutes).
-  resume-timeout-seconds: 300
+messages:
+  prefix: "<gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient> <dark_gray>»</dark_gray> "
 
-# Transition and BossBar visual settings.
-effects:
-  # Apply a brief Blindness fade (~1 second) upon successful login/registration.
-  blindness-fade: true
-  # Duration of the Blindness fade in ticks (20 ticks = 1 second).
-  blindness-ticks: 25
-  # Play confirmation and error sounds.
-  sounds-enabled: true
-  # BossBar color while timer is above 50% (GREEN, BLUE, PINK, PURPLE, RED, WHITE, YELLOW).
-  bossbar-color-high: GREEN
-  # BossBar color while timer is between 25% and 50%.
-  bossbar-color-medium: YELLOW
-  # BossBar color while timer is below 25%.
-  bossbar-color-low: RED
-  # BossBar style (PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20).
-  bossbar-overlay: PROGRESS
+  titles:
+    returning:
+      title: "<gradient:#d946ef:#e879f9><bold>WELCOME BACK</bold></gradient>"
+      subtitle: "<gray>Sign in with <white>/login <password></white></gray>"
+    new-player:
+      title: "<gradient:#38bdf8:#818cf8><bold>WELCOME</bold></gradient>"
+      subtitle: "<gray>Register with <white>/register <password> <confirm></white></gray>"
+    wrong-password:
+      title: "<red><bold>INCORRECT PASSWORD</bold></red>"
+      subtitle: "<gray>Attempt <red><attempt></red>/<white><max></white> — Try again</gray>"
+    success:
+      title: "<green><bold>SUCCESS!</bold></green>"
+      subtitle: "<gray>Joining <gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient>...</gray>"
+
+  bossbar:
+    timer: "<gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient> <dark_gray>»</dark_gray> <gray>You have <red><bold><seconds></bold></red> seconds left to log in</gray>"
+
+  chat-card:
+    returning:
+      - ""
+      - "<dark_purple>▍</dark_purple> <gradient:#d946ef:#e879f9><bold>WELCOME BACK</bold></gradient>"
+      - "<dark_purple>▍</dark_purple> <gray>Sign in to continue your adventure:</gray>"
+      - "<dark_purple>▍</dark_purple> <white>/login <password></white>"
+      - ""
+    new-player:
+      - ""
+      - "<aqua>▍</aqua> <gradient:#38bdf8:#818cf8><bold>WELCOME</bold></gradient>"
+      - "<aqua>▍</aqua> <gray>Create an account to begin your adventure:</gray>"
+      - "<aqua>▍</aqua> <white>/register <password> <confirm></white>"
+      - ""
+
+  join-broadcast: "<dark_gray>[<green>+</green>]</dark_gray> <white><player></white> <gray>joined the server</gray>"
+  login-success: "<green>Welcome back! You have been authenticated.</green>"
+  register-success: "<green>Account created! Welcome to <gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient>.</green>"
+  command-blocked: "<red>Please authenticate first using <white>/login <password></white> or <white>/register <password> <confirm></white>.</red>"
+
+  kick:
+    timeout: "<gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient>\n\n<red><bold>AUTHENTICATION TIMED OUT</bold></red>\n<gray>You did not log in within <white><seconds></white> seconds.</gray>\n<gray>Please reconnect and try again.</gray>"
+    max-attempts: "<gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient>\n\n<red><bold>TOO MANY FAILED ATTEMPTS</bold></red>\n<gray>You entered an incorrect password <white><max></white> times.</gray>\n<gray>Please reconnect and try again.</gray>"
+    unregistered: "<gradient:#d946ef:#a855f7><bold>MinxSMP</bold></gradient>\n\n<yellow><bold>ACCOUNT RESET</bold></yellow>\n<gray>Your account was unregistered by an administrator.</gray>\n<gray>Please reconnect to register a new password.</gray>"
