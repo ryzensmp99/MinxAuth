@@ -1,0 +1,63 @@
+# ==========================================
+#        MinxAuth Configuration File
+# ==========================================
+# All messages support legacy '&' color codes,
+# hex codes ('&#RRGGBB'), and MiniMessage tags.
+
+# Storage backend: 'yaml' (uses users.yml) or 'sqlite' (uses users.db).
+# If SQLite driver is unavailable, MinxAuth automatically falls back to YAML.
+storage:
+  type: yaml
+  sqlite-file: users.db
+  yaml-file: users.yml
+
+# Security and password validation settings.
+security:
+  # Minimum allowed password length.
+  min-password-length: 6
+  # Maximum allowed password length.
+  max-password-length: 32
+  # Maximum failed /login attempts before the player is kicked.
+  max-failed-attempts: 5
+  # PBKDF2 iteration count for password hashing (higher = slower brute force).
+  pbkdf2-iterations: 120000
+  # Prevent duplicate online usernames (case-insensitive check).
+  block-duplicate-names: true
+
+# Isolated limbo void world settings.
+limbo:
+  # Name of the lightweight void world created automatically.
+  world-name: minxauth_limbo
+  # Fallback world used when a new player authenticates or saved world is missing.
+  # Leave empty to automatically pick the server's primary world.
+  fallback-world: ""
+  # Fixed world time in limbo (18000 = midnight void sky, 6000 = noon).
+  time: 18000
+  # Maximum seconds a player has to authenticate before being kicked.
+  auth-timeout-seconds: 60
+  # Whether to broadcast the real server join message after authentication.
+  broadcast-join-message: true
+
+# Optional IP-based session resume settings.
+session:
+  # Allow returning players with the same IP to skip login within the timeout window.
+  resume-enabled: true
+  # Seconds after logout during which the same IP can auto-resume (default: 300 = 5 minutes).
+  resume-timeout-seconds: 300
+
+# Transition and BossBar visual settings.
+effects:
+  # Apply a brief Blindness fade (~1 second) upon successful login/registration.
+  blindness-fade: true
+  # Duration of the Blindness fade in ticks (20 ticks = 1 second).
+  blindness-ticks: 25
+  # Play confirmation and error sounds.
+  sounds-enabled: true
+  # BossBar color while timer is above 50% (GREEN, BLUE, PINK, PURPLE, RED, WHITE, YELLOW).
+  bossbar-color-high: GREEN
+  # BossBar color while timer is between 25% and 50%.
+  bossbar-color-medium: YELLOW
+  # BossBar color while timer is below 25%.
+  bossbar-color-low: RED
+  # BossBar style (PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20).
+  bossbar-overlay: PROGRESS
