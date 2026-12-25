@@ -1,0 +1,33 @@
+name: MinxAuth
+version: '1.0.0'
+main: com.minxforge.minxauth.MinxAuthPlugin
+api-version: '1.21'
+author: MinxForge
+description: Isolated limbo authentication plugin with PBKDF2 security and smooth join transitions.
+
+commands:
+  register:
+    description: Register your account with a secure password.
+    usage: /register <password> <confirmPassword>
+    aliases: [ reg ]
+  login:
+    description: Log in to your registered account.
+    usage: /login <password>
+    aliases: [ l ]
+  changepassword:
+    description: Change your current account password.
+    usage: /changepassword <oldPassword> <newPassword>
+    aliases: [ cp ]
+  logout:
+    description: Log out and return to the authentication limbo.
+    usage: /logout
+  minxauth:
+    description: Administrative commands for MinxAuth.
+    usage: /minxauth <reload|info|unregister <player>>
+    aliases: [ ma, auth ]
+    permission: minxauth.admin
+
+permissions:
+  minxauth.admin:
+    description: Allows access to MinxAuth administration commands.
+    default: op
