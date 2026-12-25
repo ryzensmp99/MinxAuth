@@ -1,0 +1,71 @@
+# ==========================================
+#          MinxAuth Messages File
+# ==========================================
+# Supports legacy '&' codes, hex ('&#RRGGBB'), and MiniMessage tags.
+
+prefix: "&8[&#4ADE80MinxAuth&8] &r"
+
+# Join prompts and BossBar.
+prompt:
+  register-chat: "&eWelcome! Please register using &a/register <password> <confirmPassword>&e."
+  login-chat: "&eWelcome back! Please log in using &a/login <password>&e."
+  register-title: "&e&lWELCOME"
+  register-subtitle: "&7Use &a/register <password> <confirmPassword>"
+  login-title: "&e&lAUTHENTICATE"
+  login-subtitle: "&7Use &a/login <password>"
+  bossbar: "&eTime remaining to authenticate: &c<seconds>s"
+
+# Broadcast shown when a player successfully enters the server.
+join-broadcast: "&e<player> joined the game!"
+
+# Success messages and transition titles.
+success:
+  title: "&a&lSUCCESS!"
+  subtitle: "&7Joining the server..."
+  registered: "&aYour account has been registered! Entering the server..."
+  logged-in: "&aLogin successful! Entering the server..."
+  session-resumed: "&aSession resumed automatically from your trusted IP!"
+  password-changed: "&aYour password has been updated successfully!"
+  logged-out: "&eYou have been logged out and moved back to authentication limbo."
+
+# Wrong password attempt feedback and kicks.
+errors:
+  only-players: "&cOnly players can use this command."
+  no-permission: "&cYou do not have permission to execute this command."
+  already-authenticated: "&cYou are already logged in!"
+  not-authenticated: "&cYou must be logged in to use this command."
+  already-registered: "&cThis account is already registered. Use &e/login <password>&c."
+  not-registered: "&cThis account is not registered yet. Use &e/register <password> <confirmPassword>&c."
+  register-usage: "&cUsage: &e/register <password> <confirmPassword>"
+  login-usage: "&cUsage: &e/login <password>"
+  changepassword-usage: "&cUsage: &e/changepassword <oldPassword> <newPassword>"
+  passwords-mismatch: "&cPasswords do not match! Please try again."
+  password-too-short: "&cPassword is too short! Minimum length is &e<min>&c characters."
+  password-too-long: "&cPassword is too long! Maximum length is &e<max>&c characters."
+  password-same: "&cYour new password must be different from your current password."
+  wrong-old-password: "&cYour current password is incorrect!"
+  wrong-password-chat: "&cIncorrect password! Attempt &e<attempt>/<max>&c."
+  wrong-password-title: "&c&lIncorrect Password!"
+  wrong-password-subtitle: "&eAttempt <attempt>/<max>"
+  command-blocked: "&cYou must authenticate first! Allowed: &e/register, /login"
+  chat-blocked: "&cYou must authenticate before sending chat messages."
+  kick-timeout: "&cAuthentication timed out!\n&7Please reconnect and log in within &e<seconds>s&7."
+  kick-max-attempts: "&cToo many failed login attempts (&e<attempt>/<max>&c)!\n&7Please reconnect and try again."
+  kick-duplicate-name: "&cA player with this username is already online!"
+  kick-unregistered: "&eYour account was unregistered by an administrator.\n&7Please reconnect to register again."
+
+# Admin command messages.
+admin:
+  usage: "&cUsage: &e/minxauth <reload|info|unregister <player>>"
+  reloaded: "&aMinxAuth configuration and messages have been reloaded!"
+  unregister-usage: "&cUsage: &e/minxauth unregister <player>"
+  unregister-not-found: "&cNo registered account found for &e<player>&c."
+  unregister-success: "&aSuccessfully unregistered account &e<player>&a."
+  info-header: "&8&m--------&r &#4ADE80&lMinxAuth Info &8&m--------"
+  info-version: "&7Version: &f<version>"
+  info-storage: "&7Storage: &f<storage>"
+  info-registered: "&7Registered Accounts: &a<count>"
+  info-authenticated: "&7Online Authenticated: &a<authenticated>"
+  info-limbo: "&7Players in Limbo: &e<limbo>"
+  info-world: "&7Limbo World: &f<world> &8(&aLoaded&8)"
+  info-footer: "&8&m--------------------------------"
